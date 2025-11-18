@@ -6,15 +6,15 @@ import { Provider } from 'jotai';
 
 export const metadata = {
   title: 'Easy Dataset',
-  description: '一个强大的 LLM 数据集生成工具',
+  description: 'A powerful LLM dataset generation tool',
   icons: {
-    icon: '/imgs/logo.ico' // 更新为正确的文件名
+    icon: '/imgs/logo.ico'
   }
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="zh" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <Provider>
           <ThemeRegistry>

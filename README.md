@@ -16,42 +16,42 @@
 
 **A powerful tool for creating fine-tuning datasets for Large Language Models**
 
-[简体中文](./README.zh-CN.md) | [English](./README.md)
+[English](./README.md)
 
-[Features](#features) • [Quick Start](#local-run) • [Documentation](https://docs.easy-dataset.com/ed/en) • [Contributing](#contributing) • [License](#license)
+[Features](#features) • [Quick Start](#local-running) • [Documentation](https://docs.easy-dataset.com/) • [Contributing](#contributing) • [License](#license)
 
-If you like this project, please give it a Star⭐️, or buy the author a coffee => [Donate](./public/imgs/aw.jpg) ❤️!
+If you like this project, please leave a Star⭐️ for it, or buy the author a coffee => [Reward the author](./public/imgs/aw.jpg) ❤️！
 
 </div>
 
 ## Overview
 
-Easy Dataset is an application specifically designed for creating fine-tuning datasets for Large Language Models (LLMs). It provides an intuitive interface for uploading domain-specific files, intelligently splitting content, generating questions, and producing high-quality training data for model fine-tuning.
+Easy Dataset is an application designed for creating fine-tuning datasets for Large Language Models (LLMs). It provides an intuitive interface for uploading domain-specific files, intelligently splitting content, generating questions, and producing high-quality training data for model fine-tuning.
 
-With Easy Dataset, you can transform domain knowledge into structured datasets, compatible with all LLM APIs that follow the OpenAI format, making the fine-tuning process simple and efficient.
+With Easy Dataset, you can transform your domain knowledge into structured datasets compatible with all LLM APIs that follow the OpenAI format, making the fine-tuning process simple and efficient.
 
 ![](./public/imgs/en-arc.png)
 
 ## Features
 
-- **Intelligent Document Processing**: Supports intelligent recognition and processing of multiple formats including PDF, Markdown, DOCX, etc.
-- **Intelligent Text Splitting**: Supports multiple intelligent text splitting algorithms and customizable visual segmentation
-- **Intelligent Question Generation**: Extracts relevant questions from each text segment
-- **Domain Labels**: Intelligently builds global domain labels for datasets, with global understanding capabilities
-- **Answer Generation**: Uses LLM API to generate comprehensive answers and Chain of Thought (COT)
-- **Flexible Editing**: Edit questions, answers, and datasets at any stage of the process
-- **Multiple Export Formats**: Export datasets in various formats (Alpaca, ShareGPT, multilingual-thinking) and file types (JSON, JSONL)
-- **Wide Model Support**: Compatible with all LLM APIs that follow the OpenAI format
-- **User-Friendly Interface**: Intuitive UI designed for both technical and non-technical users
-- **Custom System Prompts**: Add custom system prompts to guide model responses
+- **Smart Document Processing**: Supports intelligent recognition and processing of various formats like PDF, Markdown, DOCX, etc.
+- **Intelligent Text Splitting**: Supports multiple intelligent text splitting algorithms and custom visual segmentation.
+- **Intelligent Question Generation**: Extracts relevant questions from each text snippet.
+- **Domain Tags**: Intelligently builds global domain tags for the dataset, providing a global understanding.
+- **Answer Generation**: Uses LLM APIs to generate comprehensive answers and Chains of Thought (COT) for each question.
+- **Flexible Editing**: Edit questions, answers, and datasets at any stage of the process.
+- **Multiple Export Formats**: Export datasets in various formats (Alpaca, ShareGPT) and file types (JSON, JSONL).
+- **Broad Model Support**: Compatible with all LLM APIs that follow the OpenAI format.
+- **User-Friendly Interface**: An intuitive UI designed for both technical and non-technical users.
+- **Custom System Prompts**: Add custom system prompts to guide model responses.
 
 ## Quick Demo
 
 https://github.com/user-attachments/assets/6ddb1225-3d1b-4695-90cd-aa4cb01376a8
 
-## Local Run
+## Local Running
 
-### Download Client
+### Download the Client
 
 <table style="width: 100%">
   <tr>
@@ -120,9 +120,9 @@ https://github.com/user-attachments/assets/6ddb1225-3d1b-4695-90cd-aa4cb01376a8
    npm run start
 ```
 
-4. Open your browser and visit `http://localhost:1717`
+4. Open your browser and navigate to `http://localhost:1717`
 
-### Using the Official Docker Image
+### Use the Official Docker Image
 
 1. Clone the repository:
 
@@ -131,7 +131,7 @@ git clone https://github.com/ConardLi/easy-dataset.git
 cd easy-dataset
 ```
 
-2. Modify the `docker-compose.yml` file:
+2. Change the `docker-compose.yml` file:
 
 ```yml
 services:
@@ -142,25 +142,25 @@ services:
       - '1717:1717'
     volumes:
       - ./local-db:/app/local-db
-      # - ./prisma:/app/prisma  If mounting is required, please manually initialize the database file first.
+      # - ./prisma:/app/prisma If you need to mount, please initialize the database file manually first
     restart: unless-stopped
 ```
 
-> **Note:** Replace `{YOUR_LOCAL_DB_PATH}` and `{LOCAL_PRISMA_PATH}` with the actual paths where you want to store the local database. It is recommended to use the `local-db` and `prisma` folders in the current code repository directory to maintain consistency with the database paths when starting via NPM.
+> **Note:** Please replace `{YOUR_LOCAL_DB_PATH}` and `{LOCAL_PRISMA_PATH}` with the actual paths where you want to store the local database. It is recommended to use the `local-db` and `prisma` folders in the current code repository directory to maintain consistency with the database path when starting with NPM.
 
-> **Note:** If you need to mount the database file (PRISMA), you need to run `npm run db:push` in advance to initialize the database file.
+> **Note:** If you need to mount the database file (PRISMA), you need to execute `npm run db:push` in advance to initialize the database file.
 
-3. Start with docker-compose:
+3. Start with docker-compose
 
 ```bash
 docker-compose up -d
 ```
 
-4. Open a browser and visit `http://localhost:1717`
+4. Open your browser and navigate to `http://localhost:1717`
 
-### Building with a Local Dockerfile
+### Build with Local Dockerfile
 
-If you want to build the image yourself, use the Dockerfile in the project root directory:
+If you want to build the image yourself, you can use the Dockerfile in the project root directory:
 
 1. Clone the repository:
 
@@ -186,9 +186,11 @@ docker run -d \
   easy-dataset
 ```
 
-> **Note:** Replace `{YOUR_LOCAL_DB_PATH}` and `{LOCAL_PRISMA_PATH}` with the actual paths where you want to store the local database. It is recommended to use the `local-db` and `prisma` folders in the current code repository directory to maintain consistency with the database paths when starting via NPM.
+> **Note:** Please replace `{YOUR_LOCAL_DB_PATH}` and `{LOCAL_PRISMA_PATH}` with the actual paths where you want to store the local database. It is recommended to use the `local-db` and `prisma` folders in the current code repository directory to maintain consistency with the database path when starting with NPM.
 
-4. Open a browser and visit `http://localhost:1717`
+> **Note:** If you need to mount the database file (PRISMA), you need to execute `npm run db:push` in advance to initialize the database file.
+
+4. Open your browser and navigate to `http://localhost:1717`
 
 ## How to Use
 
@@ -202,8 +204,8 @@ docker run -d \
 </table>
 
 1. Click the "Create Project" button on the homepage;
-2. Enter a project name and description;
-3. Configure your preferred LLM API settings
+2. Enter the project name and description;
+3. Configure your preferred LLM API settings.
 
 ### Process Documents
 
@@ -214,9 +216,9 @@ docker run -d \
     </tr>
 </table>
 
-1. Upload your files in the "Text Split" section (supports PDF, Markdown, txt, DOCX);
-2. View and adjust the automatically split text segments;
-3. View and adjust the global domain tree
+1. Upload your files (supports PDF, Markdown, txt, DOCX) in the "Text Splitting" section;
+2. View and adjust the automatically split text snippets;
+3. View and adjust the global domain tree.
 
 ### Generate Questions
 
@@ -227,11 +229,11 @@ docker run -d \
     </tr>
 </table>
 
-2. Batch construct questions based on text blocks;
-3. View and edit the generated questions;
-4. Organize questions using the label tree
+1. Batch construct questions based on text chunks;
+2. View and edit the generated questions;
+3. Organize questions using the tag tree.
 
-### Create Datasets
+### Create a Dataset
 
 <table>
     <tr>
@@ -242,9 +244,9 @@ docker run -d \
 
 1. Batch construct datasets based on questions;
 2. Generate answers using the configured LLM;
-3. View, edit, and optimize the generated answers
+3. View, edit, and optimize the generated answers.
 
-### Export Datasets
+### Export the Dataset
 
 <table>
     <tr>
@@ -253,28 +255,28 @@ docker run -d \
     </tr>
 </table>
 
-1. Click the "Export" button in the Datasets section;
-2. Choose your preferred format (Alpaca or ShareGPT or multilingual-thinking);
+1. Click the "Export" button in the dataset section;
+2. Choose your preferred format (Alpaca, ShareGPT, or multilingual-thinking);
 3. Select the file format (JSON or JSONL);
-4. Add custom system prompts as needed;
-5. Export your dataset
+4. Add a custom system prompt if needed;
+5. Export your dataset.
 
 ## Documentation
 
-- View the demo video of this project: [Easy Dataset Demo Video](https://www.bilibili.com/video/BV1y8QpYGE57/)
-- For detailed documentation on all features and APIs, visit our [Documentation Site](https://docs.easy-dataset.com/ed/en)
-- View the paper of this project: [Easy Dataset: A Unified and Extensible Framework for Synthesizing LLM Fine-Tuning Data from Unstructured Documents](https://arxiv.org/abs/2507.04009v1)
+- For detailed documentation on all features and APIs, please visit our [documentation site](https://docs.easy-dataset.com/).
+- Watch the demo video of this project: [Easy Dataset Demo Video](https://www.bilibili.com/video/BV1y8QpYGE57/).
+- Read the paper on this project: [Easy Dataset: A Unified and Extensible Framework for Synthesizing LLM Fine-Tuning Data from Unstructured Documents](https://arxiv.org/abs/2507.04009v1).
 
-## Community Practice
+## Community Tutorials
 
-- [Easy Dataset × LLaMA Factory: Enabling LLMs to Efficiently Learn Domain Knowledge](https://buaa-act.feishu.cn/wiki/GVzlwYcRFiR8OLkHbL6cQpYin7g)
-- [Easy Dataset Practical Guide: How to Build High-Quality Datasets?](https://www.bilibili.com/video/BV1MRMnz1EGW)
+- [Easy Dataset × LLaMA Factory: Enabling Large Models to Efficiently Learn Domain Knowledge](https://buaa-act.feishu.cn/wiki/KY9xwTGs1iqHrRkjXBwcZP9WnL9)
+- [Easy Dataset in Practice: How to Build High-Quality Datasets?](https://www.bilibili.com/video/BV1MRMnz1EGW)
 - [Interpretation of Key Feature Updates in Easy Dataset](https://www.bilibili.com/video/BV1fyJhzHEb7/)
-- [Foundation Models Fine-tuning Datasets: Basic Knowledge Popularization](https://docs.easy-dataset.com/zhi-shi-ke-pu)
+- [Introduction to Fine-Tuning Datasets for Large Models](https://docs.easy-dataset.com/zhi-shi-ke-pu)
 
 ## Contributing
 
-We welcome contributions from the community! If you'd like to contribute to Easy Dataset, please follow these steps:
+We welcome community contributions! If you would like to contribute to Easy Dataset, please follow these steps:
 
 1. Fork the repository
 2. Create a new branch (`git checkout -b feature/amazing-feature`)
@@ -283,9 +285,9 @@ We welcome contributions from the community! If you'd like to contribute to Easy
 5. Push to the branch (`git push origin feature/amazing-feature`)
 6. Open a Pull Request (submit to the DEV branch)
 
-Please ensure that tests are appropriately updated and adhere to the existing coding style.
+Please make sure to update tests as appropriate and adhere to the existing coding style.
 
-## Join Discussion Group & Contact the Author
+## Join the Community & Contact the Author
 
 https://docs.easy-dataset.com/geng-duo/lian-xi-wo-men
 
@@ -295,7 +297,7 @@ This project is licensed under the AGPL 3.0 License - see the [LICENSE](LICENSE)
 
 ## Citation
 
-If this work is helpful, please kindly cite as:
+If you find this project helpful, please consider citing it in the following format:
 
 ```bibtex
 @misc{miao2025easydataset,
@@ -314,5 +316,5 @@ If this work is helpful, please kindly cite as:
 [![Star History Chart](https://api.star-history.com/svg?repos=ConardLi/easy-dataset&type=Date)](https://www.star-history.com/#ConardLi/easy-dataset&Date)
 
 <div align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/ConardLi">ConardLi</a> • Follow me: <a href="./public/imgs/weichat.jpg">WeChat Official Account</a>｜<a href="https://space.bilibili.com/474921808">Bilibili</a>｜<a href="https://juejin.cn/user/3949101466785709">Juejin</a>｜<a href="https://www.zhihu.com/people/wen-ti-chao-ji-duo-de-xiao-qi">Zhihu</a>｜<a href="https://www.youtube.com/@garden-conard">Youtube</a></sub>
+  <sub>Built with ❤️ by <a href="https://github.com/ConardLi">ConardLi</a> • Follow me on: <a href="./public/imgs/weichat.jpg">Public Account</a>｜<a href="https://space.bilibili.com/474921808">Bilibili</a>｜<a href="https://juejin.cn/user/3949101466785709">Juejin</a>｜<a href="https://www.zhihu.com/people/wen-ti-chao-ji-duo-de-xiao-qi">Zhihu</a>｜<a href="https://www.youtube.com/@garden-conard">Youtube</a></sub>
 </div>

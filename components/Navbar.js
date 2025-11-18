@@ -21,7 +21,6 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ModelSelect from './ModelSelect';
-import LanguageSwitcher from './LanguageSwitcher';
 import UpdateChecker from './UpdateChecker';
 import TaskIcon from './TaskIcon';
 import Link from 'next/link';
@@ -29,7 +28,7 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 
-// 图标
+// Icons
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import StorageIcon from '@mui/icons-material/Storage';
@@ -58,66 +57,66 @@ export default function Navbar({ projects = [], currentProject }) {
   const { resolvedTheme, setTheme } = useTheme();
   const setConfigList = useSetAtom(modelConfigListAtom);
   const setSelectedModelInfo = useSetAtom(selectedModelInfoAtom);
-  // 只在项目详情页显示模块选项卡
+  // Show module tabs only on project detail pages
   const isProjectDetail = pathname.includes('/projects/') && pathname.split('/').length > 3;
-  // 更多菜单状态
+  // More menu state
   const [moreMenuAnchor, setMoreMenuAnchor] = useState(null);
   const isMoreMenuOpen = Boolean(moreMenuAnchor);
 
-  // 数据集菜单状态
+  // Dataset menu state
   const [datasetMenuAnchor, setDatasetMenuAnchor] = useState(null);
   const isDatasetMenuOpen = Boolean(datasetMenuAnchor);
 
-  // 数据源菜单状态
+  // Data source menu state
   const [sourceMenuAnchor, setSourceMenuAnchor] = useState(null);
   const isSourceMenuOpen = Boolean(sourceMenuAnchor);
 
-  // 处理更多菜单打开
+  // Handle more menu open
   const handleMoreMenuOpen = event => {
     setMoreMenuAnchor(event.currentTarget);
   };
 
-  // 处理更多菜单悬浮打开
+  // Handle more menu hover
   const handleMoreMenuHover = event => {
     setMoreMenuAnchor(event.currentTarget);
   };
 
-  // 关闭更多菜单
+  // Close more menu
   const handleMoreMenuClose = () => {
     setMoreMenuAnchor(null);
   };
 
-  // 处理菜单区域的鼠标离开
+  // Handle mouse leave from menu area
   const handleMenuMouseLeave = () => {
     setMoreMenuAnchor(null);
   };
 
-  // 处理数据集菜单悬浮打开
+  // Handle dataset menu hover
   const handleDatasetMenuHover = event => {
     setDatasetMenuAnchor(event.currentTarget);
   };
 
-  // 关闭数据集菜单
+  // Close dataset menu
   const handleDatasetMenuClose = () => {
     setDatasetMenuAnchor(null);
   };
 
-  // 处理数据集菜单区域的鼠标离开
+  // Handle mouse leave from dataset menu area
   const handleDatasetMenuMouseLeave = () => {
     setDatasetMenuAnchor(null);
   };
 
-  // 处理数据源菜单悬浮打开
+  // Handle data source menu hover
   const handleSourceMenuHover = event => {
     setSourceMenuAnchor(event.currentTarget);
   };
 
-  // 关闭数据源菜单
+  // Close data source menu
   const handleSourceMenuClose = () => {
     setSourceMenuAnchor(null);
   };
 
-  // 处理数据源菜单区域的鼠标离开
+  // Handle mouse leave from data source menu area
   const handleSourceMenuMouseLeave = () => {
     setSourceMenuAnchor(null);
   };
@@ -138,7 +137,7 @@ export default function Navbar({ projects = [], currentProject }) {
       .catch(error => {
         toast.error('get model list error');
       });
-    // 跳转到新选择的项目页面
+    // Jump to the newly selected project page
     window.location.href = `/projects/${newProjectId}/text-split`;
   };
 
@@ -167,7 +166,7 @@ export default function Navbar({ projects = [], currentProject }) {
         }}
         style={{ zIndex: 99000 }}
       >
-        {/* 左侧Logo和项目选择 */}
+        {/* Left Logo and Project Selection */}
         <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 0 }}>
           <Box
             sx={{
@@ -250,7 +249,7 @@ export default function Navbar({ projects = [], currentProject }) {
           )}
         </Box>
 
-        {/* 中间的功能模块导航 - 使用Flex布局居中 */}
+        {/* Center Functional Module Navigation - Centered with Flex Layout */}
         {isProjectDetail && (
           <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'center', ml: 2, mr: 2 }}>
             <Tabs
@@ -352,7 +351,7 @@ export default function Navbar({ projects = [], currentProject }) {
           </Box>
         )}
 
-        {/* 数据源菜单 */}
+        {/* Data Source Menu */}
         <Menu
           anchorEl={sourceMenuAnchor}
           open={isSourceMenuOpen}
@@ -394,7 +393,7 @@ export default function Navbar({ projects = [], currentProject }) {
           </MenuItem>
         </Menu>
 
-        {/* 数据集菜单 */}
+        {/* Dataset Menu */}
         <Menu
           anchorEl={datasetMenuAnchor}
           open={isDatasetMenuOpen}
@@ -444,11 +443,11 @@ export default function Navbar({ projects = [], currentProject }) {
             <ListItemIcon>
               <ImageIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText primary={t('datasets.imageQA', '图片问答数据集')} />
+            <ListItemText primary={t('datasets.imageQA', 'Image Q&A Dataset')} />
           </MenuItem>
         </Menu>
 
-        {/* 更多菜单 */}
+        {/* More Menu */}
         <Menu
           anchorEl={moreMenuAnchor}
           open={isMoreMenuOpen}
@@ -502,18 +501,14 @@ export default function Navbar({ projects = [], currentProject }) {
           </MenuItem>
         </Menu>
 
-        {/* 右侧操作区 - 使用Flex布局 */}
+        {/* Right Action Area - Using Flex Layout */}
         <Box sx={{ display: 'flex', flexGrow: 0, alignItems: 'center', gap: 1.5 }}>
-          {/* 模型选择 */}
+          {/* Model Selection */}
           {location.pathname.includes('/projects/') && <ModelSelect projectId={selectedProject} />}
-          {/* 任务图标 - 仅在项目页面显示 */}
+          {/* Task Icon - Displayed only on project pages */}
           {location.pathname.includes('/projects/') && <TaskIcon theme={theme} projectId={selectedProject} />}
 
-          {/* 语言切换器 */}
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <LanguageSwitcher />
-          </Box>
-          {/* 主题切换按钮 */}
+          {/* Theme Toggle Button */}
           <Tooltip title={resolvedTheme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')}>
             <IconButton
               onClick={toggleTheme}
@@ -536,7 +531,7 @@ export default function Navbar({ projects = [], currentProject }) {
             </IconButton>
           </Tooltip>
 
-          {/* 文档链接 */}
+          {/* Documentation Link */}
           <Tooltip title={t('documentation')}>
             <IconButton
               href={
@@ -561,7 +556,7 @@ export default function Navbar({ projects = [], currentProject }) {
             </IconButton>
           </Tooltip>
 
-          {/* GitHub链接 */}
+          {/* GitHub Link */}
           <Tooltip title={t('common.visitGitHub')}>
             <IconButton
               onClick={() => window.open('https://github.com/ConardLi/easy-dataset', '_blank')}
@@ -580,7 +575,7 @@ export default function Navbar({ projects = [], currentProject }) {
             </IconButton>
           </Tooltip>
 
-          {/* 更新检查器 */}
+          {/* Update Checker */}
           <UpdateChecker />
         </Box>
       </Toolbar>

@@ -6,9 +6,9 @@ import { I18nextProvider } from 'react-i18next';
 
 export default function I18nProvider({ children }) {
   useEffect(() => {
-    // 确保i18n只在客户端初始化
+    // Ensure i18n is initialized only on the client-side
     if (typeof window !== 'undefined') {
-      // 这里可以添加任何客户端特定的i18n初始化逻辑
+      // Any client-specific i18n initialization logic can be added here
     }
   }, []);
 

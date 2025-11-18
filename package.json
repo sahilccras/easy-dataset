@@ -110,7 +110,7 @@
     "*.{js,jsx,ts,tsx,json,md}": "npm run prettier"
   },
   "main": "electron/main.js",
-  "description": "一个用于创建大模型微调数据集的应用程序",
+  "description": "An application for creating fine-tuning datasets for large models",
   "build": {
     "appId": "com.easydataset.app",
     "productName": "Easy Dataset",
@@ -158,7 +158,6 @@
         }
       ],
       "electronLanguages": [
-        "zh_CN",
         "en"
       ]
     },

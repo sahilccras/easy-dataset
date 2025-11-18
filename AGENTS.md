@@ -1,254 +1,254 @@
-# Easy Dataset Agent 指南
+# Easy Dataset Agent Guide
 
-## 项目概述
+## Project Overview
 
-Easy Dataset 是一个专为大型语言模型（LLM）微调数据集创建而设计的应用程序。它提供完整的workflow，从文档处理到数据集导出，支持多种文件格式和AI模型。
+Easy Dataset is an application designed for creating fine-tuning datasets for Large Language Models (LLMs). It provides a complete workflow, from document processing to dataset exporting, supporting multiple file formats and AI models.
 
-## 技术栈
+## Technology Stack
 
-- **前端**: Next.js 14 (App Router), React 18, Material-UI v5
-- **后端**: Node.js, Prisma ORM, SQLite
-- **AI集成**: OpenAI API, Ollama, 智谱AI, OpenRouter
-- **桌面应用**: Electron
-- **国际化**: i18next
-- **构建工具**: npm/pnpm, Electron Builder
+- **Frontend**: Next.js 14 (App Router), React 18, Material-UI v5
+- **Backend**: Node.js, Prisma ORM, SQLite
+- **AI Integration**: OpenAI API, Ollama, Zhipu AI, OpenRouter
+- **Desktop Application**: Electron
+- **Internationalization**: i18next
+- **Build Tools**: npm/pnpm, Electron Builder
 
-## 核心架构
+## Core Architecture
 
-### 1. 数据流架构
+### 1. Data Flow Architecture
 
 ```
-文档上传 → 文本分割 → 问题生成 → 答案生成 → 数据集导出
+Document Upload → Text Splitting → Question Generation → Answer Generation → Dataset Export
     ↓           ↓          ↓          ↓          ↓
-文件处理    智能分块    LLM生成    LLM生成    格式转换
+File Processing    Smart Chunking    LLM Generation    LLM Generation    Format Conversion
 ```
 
-### 2. 模块结构
+### 2. Module Structure
 
 ```
 lib/
-├── api/          # API接口层
-├── db/           # 数据访问层
-├── file/         # 文件处理模块
-├── llm/          # AI模型集成
-├── services/     # 业务逻辑层
-└── util/         # 工具函数
+├── api/          # API Interface Layer
+├── db/           # Data Access Layer
+├── file/         # File Processing Module
+├── llm/          # AI Model Integration
+├── services/     # Business Logic Layer
+└── util/         # Utility Functions
 ```
 
-## 开发指南
+## Development Guide
 
-### 环境设置
+### Environment Setup
 
 ```bash
-# 安装依赖
+# Install dependencies
 npm install
 
-# 数据库初始化
+# Database initialization
 npm run db:push
 
-# 开发模式
+# Development mode
 npm run dev
 
-# 构建
+# Build
 npm run build
 ```
 
-### 代码规范
+### Code Style
 
-- 使用ES6+语法
-- 模块化开发
-- 异步操作使用async/await
-- 错误处理使用try/catch
-- 注释使用JSDoc格式
+- Use ES6+ syntax
+- Modular development
+- Use async/await for asynchronous operations
+- Use try/catch for error handling
+- Use JSDoc format for comments
 
-### 重要文件路径
+### Important File Paths
 
-- **主入口**: `app/page.js`
-- **项目路由**: `app/projects/[projectId]/`
-- **API路由**: `app/api/`
-- **LLM核心**: `lib/llm/core/index.js`
-- **任务处理**: `lib/services/tasks/`
+- **Main Entry**: `app/page.js`
+- **Project Route**: `app/projects/[projectId]/`
+- **API Route**: `app/api/`
+- **LLM Core**: `lib/llm/core/index.js`
+- **Task Processing**: `lib/services/tasks/`
 
-## 功能模块详解
+## Functional Module Details
 
-### 1. 文档处理模块 (`lib/file/`)
+### 1. Document Processing Module (`lib/file/`)
 
-- **支持的格式**: PDF, Markdown, DOCX, EPUB, TXT
-- **核心功能**:
-  - 智能文本分割
-  - 目录结构提取
-  - 自定义分隔符分块
-  - 多语言支持
+- **Supported Formats**: PDF, Markdown, DOCX, EPUB, TXT
+- **Core Features**:
+  - Smart text splitting
+  - Table of contents extraction
+  - Custom delimiter chunking
+  - Multilingual support
 
-### 2. AI模型集成 (`lib/llm/`)
+### 2. AI Model Integration (`lib/llm/`)
 
-- **支持的提供商**:
-  - OpenAI (GPT系列)
-  - Ollama (本地模型)
-  - 智谱AI (GLM系列)
-  - OpenRouter (多模型聚合)
-- **功能特性**:
-  - 统一API接口
-  - 流式输出支持
-  - 多语言提示词
-  - 错误重试机制
+- **Supported Providers**:
+  - OpenAI (GPT series)
+  - Ollama (Local models)
+  - Zhipu AI (GLM series)
+  - OpenRouter (Multi-model aggregation)
+- **Features**:
+  - Unified API interface
+  - Streaming output support
+  - Multilingual prompts
+  - Error retry mechanism
 
-### 3. 任务系统 (`lib/services/tasks/`)
+### 3. Task System (`lib/services/tasks/`)
 
-- **任务类型**:
-  - 文件处理任务
-  - 问题生成任务
-  - 答案生成任务
-  - 数据清洗任务
-- **状态管理**: 待处理、处理中、完成、失败
+- **Task Types**:
+  - File processing tasks
+  - Question generation tasks
+  - Answer generation tasks
+  - Data cleaning tasks
+- **State Management**: Pending, Processing, Completed, Failed
 
-### 4. 数据管理 (`lib/db/`)
+### 4. Data Management (`lib/db/`)
 
-- **数据模型**:
-  - Project (项目)
-  - Text/Chunk (文本块)
-  - Question (问题)
-  - Dataset (数据集)
-  - Tag (标签)
+- **Data Models**:
+  - Project
+  - Text/Chunk
+  - Question
+  - Dataset
+  - Tag
 
-## 常用开发任务
+## Common Development Tasks
 
-### 添加新的AI模型提供商
+### Adding a New AI Model Provider
 
-1. 在 `lib/llm/core/providers/` 创建新的provider文件
-2. 实现基础接口 (generate, streamGenerate)
-3. 在 `lib/llm/core/index.js` 中注册provider
-4. 更新配置文件和UI界面
+1. Create a new provider file in `lib/llm/core/providers/`
+2. Implement the basic interface (generate, streamGenerate)
+3. Register the provider in `lib/llm/core/index.js`
+4. Update the configuration file and UI
 
-### 添加新的文件格式支持
+### Adding Support for a New File Format
 
-1. 在 `lib/file/file-process/` 创建格式处理器
-2. 实现内容提取和文本转换逻辑
-3. 更新文件类型检测和验证
-4. 添加相应的UI组件
+1. Create a format processor in `lib/file/file-process/`
+2. Implement content extraction and text conversion logic
+3. Update file type detection and validation
+4. Add corresponding UI components
 
-### 自定义提示词模板
+### Customizing Prompt Templates
 
-1. 在 `lib/llm/prompts/` 创建新的提示词文件
-2. 使用i18n支持多语言
-3. 在设置界面添加配置选项
-4. 测试不同模型的效果
+1. Create a new prompt file in `lib/llm/prompts/`
+2. Use i18n for multilingual support
+3. Add configuration options in the settings interface
+4. Test the effects of different models
 
-### 添加新的导出格式
+### Adding a New Export Format
 
-1. 在 `components/export/` 创建新的导出组件
-2. 实现数据格式转换逻辑
-3. 更新导出对话框界面
-4. 添加格式验证和错误处理
+1. Create a new export component in `components/export/`
+2. Implement data format conversion logic
+3. Update the export dialog interface
+4. Add format validation and error handling
 
-## 调试技巧
+## Debugging Tips
 
-### 1. 数据库调试
+### 1. Database Debugging
 
 ```bash
-# 打开Prisma Studio
+# Open Prisma Studio
 npm run db:studio
 
-# 查看数据库文件
+# View database file
 sqlite3 prisma/db.sqlite
 ```
 
-### 2. LLM API调试
+### 2. LLM API Debugging
 
 ```javascript
-// 在lib/llm/core/index.js中添加日志
+// Add logs in lib/llm/core/index.js
 console.log('LLM Request:', { provider, model, prompt });
 console.log('LLM Response:', response);
 ```
 
-### 3. 文件处理调试
+### 3. File Processing Debugging
 
 ```javascript
-// 在lib/file/中添加调试信息
+// Add debugging information in lib/file/
 console.log('File processing:', fileName, fileType);
 console.log('Text chunks:', chunks.length, chunks[0]);
 ```
 
-## 性能优化建议
+## Performance Optimization Suggestions
 
-### 1. 文件处理优化
+### 1. File Processing Optimization
 
-- 大文件分片处理
-- 异步并发处理
-- 内存使用监控
-- 进度条显示
+- Large file chunking
+- Asynchronous concurrent processing
+- Memory usage monitoring
+- Progress bar display
 
-### 2. LLM调用优化
+### 2. LLM Call Optimization
 
-- 请求缓存机制
-- 批量处理请求
-- 重试策略优化
-- 并发数控制
+- Request caching mechanism
+- Batch request processing
+- Retry strategy optimization
+- Concurrency control
 
-### 3. 前端性能优化
+### 3. Frontend Performance Optimization
 
-- 组件懒加载
-- 虚拟滚动列表
-- 图片懒加载
-- 代码分割
+- Component lazy loading
+- Virtual scrolling lists
+- Image lazy loading
+- Code splitting
 
-## 常见问题解决
+## Common Problem Solving
 
-### 1. 数据库相关问题
+### 1. Database Related Issues
 
-- **问题**: 数据库连接失败
-- **解决**: 检查prisma配置，确保数据库文件存在
+- **Problem**: Database connection failed
+- **Solution**: Check Prisma configuration, ensure the database file exists
 
-### 2. LLM API相关问题
+### 2. LLM API Related Issues
 
-- **问题**: API调用超时
-- **解决**: 调整超时时间，检查网络连接，增加重试机制
+- **Problem**: API call timeout
+- **Solution**: Adjust the timeout, check the network connection, add a retry mechanism
 
-### 3. 文件处理问题
+### 3. File Processing Issues
 
-- **问题**: 大文件处理内存溢出
-- **解决**: 使用流式处理，分块读取，增加内存限制
+- **Problem**: Memory overflow when processing large files
+- **Solution**: Use stream processing, read in chunks, increase memory limit
 
-### 4. Electron打包问题
+### 4. Electron Packaging Issues
 
-- **问题**: 打包后应用无法启动
-- **解决**: 检查依赖项配置，确保native模块正确打包
+- **Problem**: The application cannot start after packaging
+- **Solution**: Check dependency configurations, ensure native modules are packaged correctly
 
-## 部署指南
+## Deployment Guide
 
-### Docker部署
+### Docker Deployment
 
 ```bash
-# 构建镜像
+# Build image
 docker build -t easy-dataset .
 
-# 运行容器
+# Run container
 docker run -d -p 1717:1717 -v ./local-db:/app/local-db easy-dataset
 ```
 
-### 桌面应用构建
+### Desktop Application Build
 
 ```bash
-# 构建各平台安装包
+# Build installation packages for each platform
 npm run electron-build-mac    # macOS
 npm run electron-build-win    # Windows
 npm run electron-build-linux  # Linux
 ```
 
-## 贡献指南
+## Contribution Guide
 
-### 提交规范
+### Submission Standards
 
-- 使用conventional commits格式
-- 提交前运行lint检查
-- 更新相关文档
-- 添加测试用例
+- Use conventional commits format
+- Run lint check before submission
+- Update relevant documentation
+- Add test cases
 
-### 分支策略
+### Branching Strategy
 
-- `main`: 主分支，稳定版本
-- `dev`: 开发分支，集成新功能
-- `feature/*`: 功能分支
-- `fix/*`: 修复分支
+- `main`: Main branch, stable version
+- `dev`: Development branch, integrates new features
+- `feature/*`: Feature branches
+- `fix/*`: Bug fix branches
 
 ---
